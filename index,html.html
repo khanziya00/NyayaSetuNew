@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NyayaSetu — Verified Legal Counsel, Simplified</title>
+
+  <!-- Google Fonts: Playfair Display (authoritative serif) & Inter (clean UI sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Dynamic Theme Tokens controlled by the Live Customize Interface Drawer */
+    :root {
+      --color-primary: #0F2537;
+      --color-primary-hover: #183650;
+      --color-accent: #C5A059;
+      --color-bg: #F8F9FA;
+      --color-surface: #FFFFFF;
+      --color-border: #E2E8F0;
+      --color-text: #0F172A;
+      --color-muted: #475569;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-heading {
+      font-family: var(--font-heading);
+    }
+
+    .bg-primary {
+      background-color: var(--color-primary);
+    }
+    .bg-primary:hover {
+      background-color: var(--color-primary-hover);
+    }
+    .text-primary {
+      color: var(--color-primary);
+    }
+    .border-primary {
+      border-color: var(--color-primary);
+    }
+    .bg-accent {
+      background-color: var(--color-accent);
+    }
+    .text-accent {
+      color: var(--color-accent);
+    }
+    .border-accent {
+      border-color: var(--color-accent);
+    }
+
+    /* Card Style Modes */
+    .card-elevated {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      box-shadow: 0 4px 20px -2px rgba(15, 37, 55, 0.05), 0 1px 3px rgba(15, 37, 55, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-elevated:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -4px rgba(15, 37, 55, 0.1), 0 4px 10px -2px rgba(15, 37, 55, 0.05);
+      border-color: #cbd5e1;
+    }
+
+    .card-minimal {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      box-shadow: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .card-minimal:hover {
+      border-color: var(--color-primary);
+    }
+
+    /* Subtle slide-over drawer transition */
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Custom scrollbar for drawer and modals */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-2 px-4 py-2.5 rounded-full bg-slate-900 text-white text-sm font-medium shadow-xl border border-slate-700 transition-all">
+    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message">Saved successfully</span>
+  </div>
+
+  <!-- 1. TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between py-3.5">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-sm transition-colors">
+          <!-- Scales of Justice Icon -->
+          <svg class="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18" />
+            <path d="M5 7h14" />
+            <path d="M5 7l-3 7h6l-3-7z" />
+            <path d="M19 7l-3 7h6l-3-7z" />
+            <path d="M8 21h8" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name-target font-heading text-xl font-bold tracking-tight text-primary block leading-none">NyayaSetu</span>
+          <span class="text-[10px] uppercase tracking-[0.16em] text-slate-500 font-semibold mt-1 block">Verified Legal Directory</span>
+        </div>
+      </a>
+
+      <!-- Center Navigation Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#advocates" class="hover:text-primary transition-colors">Find Lawyers</a>
+        <a href="#practice-areas" class="hover:text-primary transition-colors">Practice Areas</a>
+      </nav>
+      <!-- Right Action: Only visible when signed in as Admin -->
+      <div class="flex items-center gap-3">
+        <div id="admin-status-badge" class="hidden items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          <span id="admin-status-label">Owner</span>
+        </div>
+        <button
+          id="open-admin-nav"
+          type="button"
+          class="hidden items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:border-slate-400 hover:bg-slate-50 transition-all shadow-sm"
+        >
+          <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span class="hidden sm:inline" id="admin-nav-btn-text">Admin Console</span>
+          <span class="sm:hidden">Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- 2. HERO SECTION -->
+    <section class="relative overflow-hidden border-b border-slate-200/70 bg-white">
+      <!-- Subtle architectural background grid -->
+      <div class="absolute inset-0 pointer-events-none opacity-[0.035]" style="background-image: radial-gradient(#0F2537 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20">
+        <div class="max-w-3xl mx-auto text-center">
+          <!-- Pill Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-xs font-semibold mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            BCI Rule 36 Compliant • Neutral Advocate Directory
+          </div>
+
+          <!-- Authoritative Editable Headline -->
+          <h1 id="hero-headline-target" class="font-heading text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-primary leading-[1.15] mb-5">
+            Verified Legal Counsel, Simplified.
+          </h1>
+
+          <!-- Editable Subheadline -->
+          <p id="hero-subheadline-target" class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto mb-10">
+            Connect directly with Bar Council-verified advocates across India. Transparent fees, strict confidentiality, and zero guesswork.
+          </p>
+        </div>
+
+        <!-- Interactive Search Bar -->
+        <div class="max-w-4xl mx-auto bg-white rounded-2xl p-2 sm:p-2.5 border border-slate-200 shadow-lg shadow-slate-900/5">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
+            <!-- Keyword Input -->
+            <div class="md:col-span-5 relative flex items-center">
+              <svg class="w-5 h-5 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+              </svg>
+              <input
+                id="search-input"
+                type="text"
+                placeholder="Search by advocate name, court, or issue..."
+                class="w-full pl-11 pr-3 py-3 text-sm rounded-xl border border-transparent focus:border-slate-300 focus:bg-slate-50 outline-none text-slate-800 placeholder:text-slate-400"
+              />
+            </div>
+
+            <!-- City Dropdown -->
+            <div class="md:col-span-3 relative flex items-center border-t md:border-t-0 md:border-l border-slate-200 pt-2 md:pt-0 md:pl-2">
+              <select
+                id="city-filter"
+                aria-label="Filter by City"
+                class="w-full px-3 py-3 text-sm rounded-xl bg-transparent text-slate-700 font-medium outline-none cursor-pointer focus:bg-slate-50"
+              >
+                <option value="All">All Cities</option>
+                <option value="Parbhani">Parbhani</option>
+                <option value="Chhatrapati Sambhajinagar">Chhatrapati Sambhajinagar</option>
+                <option value="Pune">Pune</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Nagpur">Nagpur</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Delhi">Delhi</option>
+              </select>
+            </div>
+
+            <!-- Practice Area Dropdown -->
+            <div class="md:col-span-2 relative flex items-center border-t md:border-t-0 md:border-l border-slate-200 pt-2 md:pt-0 md:pl-2">
+              <select
+                id="area-filter"
+                aria-label="Filter by Practice Area"
+                class="w-full px-2.5 py-3 text-sm rounded-xl bg-transparent text-slate-700 font-medium outline-none cursor-pointer focus:bg-slate-50"
+              >
+                <option value="All">All Areas</option>
+                <option value="Property & Real Estate">Property &amp; Real Estate</option>
+                <option value="Family & Divorce">Family &amp; Divorce</option>
+                <option value="Civil & Criminal">Civil &amp; Criminal</option>
+                <option value="Startup & Corporate">Startup &amp; Corporate</option>
+                <option value="Consumer Disputes">Consumer Disputes</option>
+                <option value="Cyber Law">Cyber Law</option>
+              </select>
+            </div>
+
+            <!-- Search CTA -->
+            <div class="md:col-span-2">
+              <button
+                id="search-btn"
+                type="button"
+                class="w-full h-full py-3 px-4 rounded-xl bg-primary text-white text-sm font-semibold transition-colors shadow-sm"
+              >
+                Find Counsel
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Trust Strip -->
+        <div id="section-trust-strip" class="mt-8 max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs sm:text-sm text-slate-600 font-medium">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-emerald-700 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            100% BCI Rule 36 Compliant Directory
+          </span>
+          <span class="text-slate-300 hidden sm:inline">•</span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-emerald-700 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            Verified Enrolment Numbers
+          </span>
+          <span class="text-slate-300 hidden sm:inline">•</span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-emerald-700 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            Upfront Platform Fees
+          </span>
+          <span class="text-slate-300 hidden sm:inline">•</span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-emerald-700 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            End-to-End Confidential
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PRACTICE AREAS QUICK-FILTER GRID -->
+    <section id="practice-areas" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-accent">Browse by Jurisdiction</span>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-primary mt-1">Practice Areas</h2>
+        </div>
+        <button id="clear-filters-btn" type="button" class="text-sm font-medium text-slate-600 hover:text-primary underline underline-offset-4 self-start sm:self-auto">
+          Show all advocates
+        </button>
+      </div>
+
+      <div id="practice-area-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- 4. FEATURED ADVOCATES DIRECTORY -->
+    <section id="advocates" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-accent">Factual Listings</span>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-primary mt-1">Verified Advocates Directory</h2>
+          <p class="text-sm text-slate-600 mt-1">Showing <span id="results-count" class="font-semibold text-slate-900">6</span> Bar Council-verified profiles in neutral alphabetical order.</p>
+        </div>
+      </div>
+
+      <!-- Cards Container -->
+      <div id="advocates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-dashed border-slate-300">
+        <p class="font-heading text-xl font-semibold text-primary mb-2">No matching advocates found</p>
+        <p class="text-sm text-slate-600 mb-5">Try selecting "All Cities" or clearing your search keyword.</p>
+        <button type="button" onclick="resetSearchFilters()" class="px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- 6. HOW IT WORKS -->
+    <section id="how-it-works" class="border-t border-slate-200 bg-white py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-semibold uppercase tracking-widest text-accent">Simple &amp; Transparent</span>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-primary mt-1.5">How <span class="brand-name-target">NyayaSetu</span> Works</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">Designed to replace guesswork with verified credentials and upfront clarity.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Step 1 -->
+          <div class="p-6 rounded-2xl bg-slate-50/70 border border-slate-200/80">
+            <div class="w-11 h-11 rounded-xl bg-primary text-accent font-heading font-bold text-lg flex items-center justify-center mb-4">01</div>
+            <h3 class="font-heading text-lg font-bold text-primary mb-2">Search Neutrally</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Filter advocates purely on factual criteria—city, court jurisdiction, practice area, experience, and languages spoken. No paid rankings.</p>
+          </div>
+          <!-- Step 2 -->
+          <div class="p-6 rounded-2xl bg-slate-50/70 border border-slate-200/80">
+            <div class="w-11 h-11 rounded-xl bg-primary text-accent font-heading font-bold text-lg flex items-center justify-center mb-4">02</div>
+            <h3 class="font-heading text-lg font-bold text-primary mb-2">Verify Credentials</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Review every advocate’s Bar Council enrolment number, educational qualifications, primary courts, and published introductory consultation fee.</p>
+          </div>
+          <!-- Step 3 -->
+          <div class="p-6 rounded-2xl bg-slate-50/70 border border-slate-200/80">
+            <div class="w-11 h-11 rounded-xl bg-primary text-accent font-heading font-bold text-lg flex items-center justify-center mb-4">03</div>
+            <h3 class="font-heading text-lg font-bold text-primary mb-2">Book Transparently</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Request a video, phone, or in-person consultation slot directly. Your brief case summary stays strictly confidential between you and counsel.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BCI RULE 36 COMPLIANCE BANNER -->
+    <section id="compliance" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="rounded-2xl border border-slate-300/80 bg-white p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row items-start gap-5">
+          <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-amber-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-heading text-lg font-bold text-primary mb-1.5">Bar Council of India (Rule 36) Compliance &amp; Disclaimer</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              In compliance with <strong>Rule 36 of the Bar Council of India Rules</strong> (under the Advocates Act, 1961), <span class="brand-name-target font-semibold">NyayaSetu</span> does not advertise, solicit work, or endorse any advocate. This platform operates solely as a <strong>neutral, factual directory and technology facilitator</strong>. Users independently browse and choose an advocate based on factual credentials. Listing fees or commissions are never charged on legal representation fees.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer class="bg-primary text-slate-300 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-white/10">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
+              <svg class="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3v18M5 7h14M5 7l-3 7h6l-3-7zM19 7l-3 7h6l-3-7zM8 21h8" />
+              </svg>
+            </div>
+            <span class="brand-name-target font-heading text-xl font-bold text-white">NyayaSetu</span>
+          </div>
+          <p class="text-sm text-slate-300/80 max-w-md leading-relaxed">
+            India’s neutral, factual directory helping citizens and businesses discover Bar Council-verified legal counsel with transparency and trust.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-widest text-accent mb-3">Platform</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#advocates" class="hover:text-white transition-colors">Find Advocates</a></li>
+            <li><a href="#practice-areas" class="hover:text-white transition-colors">Practice Areas</a></li>
+            <li><a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a></li>
+            <li><a href="#compliance" class="hover:text-white transition-colors">BCI Rule 36 Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-widest text-accent mb-3">Prototype Storage Notice</h4>
+          <p class="text-xs text-slate-300/80 leading-relaxed">
+            This interactive prototype stores advocates, consultation requests, admin accounts, and UI settings in your browser’s local storage (<code class="text-accent">localStorage</code>). For real multi-device production use, connect a backend database such as Firebase or Supabase.
+          </p>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© 2026 <span class="brand-name-target">NyayaSetu</span>. All rights reserved.</p>
+        <p>Built for transparent legal access across India.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 5A. ADVOCATE PROFILE MODAL -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="p-6 sm:p-8" id="profile-modal-content">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 5B. CONSULTATION REQUEST MODAL -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="p-6 sm:p-7" id="booking-modal-content">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. ADMIN AUTHENTICATION MODAL -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-primary px-6 py-5 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-heading text-xl font-bold">Admin Portal Sign In</h3>
+          <p class="text-xs text-slate-300 mt-0.5">Authorized Owner &amp; Admin Access Only</p>
+        </div>
+        <button type="button" onclick="closeAdminLogin()" class="p-1.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="admin-login-form" class="p-6 space-y-4 text-sm">
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900 leading-relaxed">
+          <strong class="block mb-1">Demo Primary Owner Credentials:</strong>
+          Email: <code class="font-mono font-bold">owner@nyayasetu.in</code><br />
+          PIN / Password: <code class="font-mono font-bold">admin123</code>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+          <input id="login-email" type="email" required placeholder="owner@nyayasetu.in" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-slate-500 outline-none text-slate-800" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Password / PIN</label>
+          <input id="login-password" type="password" required placeholder="Enter PIN / password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-slate-500 outline-none text-slate-800" />
+        </div>
+        <p id="login-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-primary text-white text-sm font-semibold shadow-sm transition-colors">
+          Sign In to Console
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 8. FULL ADMIN CONSOLE MODAL (Tabbed RBAC) -->
+  <div id="admin-console-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-5 bg-slate-950/70 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl w-full max-w-6xl h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Console Top Bar -->
+      <div class="px-5 py-4 bg-primary text-white flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center">
+            <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-heading text-lg font-bold leading-tight">NyayaSetu Admin Console</h3>
+            <p class="text-xs text-slate-300" id="console-user-info">Signed in as Owner</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors">
+            Log Out
+          </button>
+          <button type="button" onclick="closeAdminConsole()" class="p-2 rounded-xl hover:bg-white/10 text-slate-300 hover:text-white transition-colors" title="Close Console">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Navigation -->
+      <div class="px-4 sm:px-6 bg-slate-50 border-b border-slate-200 flex items-center gap-1 overflow-x-auto shrink-0">
+        <button type="button" data-tab="advocates" onclick="switchConsoleTab('advocates')" class="console-tab px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap">
+          Advocates Manager
+        </button>
+        <button type="button" data-tab="requests" onclick="switchConsoleTab('requests')" class="console-tab px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap">
+          Consultation Requests <span id="requests-badge" class="ml-1 px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">0</span>
+        </button>
+        <button type="button" data-tab="customizer" onclick="switchConsoleTab('customizer')" class="console-tab px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap">
+          Interface Customizer
+        </button>
+        <button type="button" id="tab-btn-admins" data-tab="admins" onclick="switchConsoleTab('admins')" class="console-tab px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap">
+          Manage Admins <span class="ml-1 text-[10px] uppercase tracking-wider text-amber-700 font-bold">(Owner)</span>
+        </button>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6 bg-slate-50/40">
+
+        <!-- TAB 1: ADVOCATES MANAGER -->
+        <div id="tab-panel-advocates" class="console-panel space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 class="font-heading text-xl font-bold text-primary">Advocates Directory Manager</h4>
+              <p class="text-xs text-slate-600">Add, edit, or remove advocates. Changes immediately update the public website.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="reset-sample-data-btn" type="button" onclick="resetSampleAdvocates()" class="hidden px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-100">
+                Reset Sample Data
+              </button>
+              <button type="button" onclick="openAdvocateForm()" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold shadow-sm hover:opacity-95">
+                + Add New Advocate
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Add/Edit Advocate Form -->
+          <form id="advocate-editor-form" class="hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h5 id="advocate-form-title" class="font-heading text-lg font-bold text-primary">Add New Advocate</h5>
+              <button type="button" onclick="closeAdvocateForm()" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Cancel</button>
+            </div>
+            <input type="hidden" id="adv-form-id" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Full Name *</label>
+                <input required id="adv-form-name" type="text" placeholder="Adv. Priya Deshmukh" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-slate-500" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Bar Council Enrolment No. *</label>
+                <input required id="adv-form-enrolment" type="text" placeholder="MAH/1234/2018" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-slate-500" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">City *</label>
+                <input required id="adv-form-city" type="text" placeholder="Parbhani" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-slate-500" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block font-semibold text-slate-700 mb-1">Primary Court *</label>
+                <input required id="adv-form-court" type="text" placeholder="District & Sessions Court, Parbhani" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-slate-500" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Years of Experience *</label>
+                <input required id="adv-form-exp" type="number" min="1" max="60" placeholder="8" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-slate-500" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Languages (comma-separated) *</label>
+                <input required id="adv-form-languages" type="text" placeholder="Marathi, Hindi, English" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-slate-500" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Practice Areas (comma-separated) *</label>
+                <input required id="adv-form-areas" type="text" placeholder="Property & Real Estate, Civil & Criminal" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-slate-500" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Consultation Fee *</label>
+                <input required id="adv-form-fee" type="text" placeholder="₹500 / 20 min intro call" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-slate-500" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Education</label>
+                <input id="adv-form-education" type="text" placeholder="B.B.A. LL.B." class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-slate-500" />
+              </div>
+              <div class="sm:col-span-2 lg:col-span-3">
+                <label class="block font-semibold text-slate-700 mb-1">Short Factual Bio *</label>
+                <textarea required id="adv-form-bio" rows="2" placeholder="Objective summary of court practice and areas of law..." class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-slate-500 resize-none"></textarea>
+              </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="closeAdvocateForm()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700">Cancel</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-primary text-white text-xs font-semibold shadow-sm">Save Advocate</button>
+            </div>
+          </form>
+
+          <!-- Advocates Table -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider">
+                  <tr>
+                    <th class="py-3 px-4">Advocate</th>
+                    <th class="py-3 px-4">Enrolment</th>
+                    <th class="py-3 px-4">City / Court</th>
+                    <th class="py-3 px-4">Fee</th>
+                    <th class="py-3 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-advocates-tbody" class="divide-y divide-slate-100">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CONSULTATION REQUESTS -->
+        <div id="tab-panel-requests" class="console-panel hidden space-y-4">
+          <div>
+            <h4 class="font-heading text-xl font-bold text-primary">Consultation Requests</h4>
+            <p class="text-xs text-slate-600">All requests submitted through the public booking modal are logged here.</p>
+          </div>
+          <div id="admin-requests-container" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- TAB 3: INTERFACE CUSTOMIZER -->
+        <div id="tab-panel-customizer" class="console-panel hidden space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 class="font-heading text-xl font-bold text-primary">Interface Customizer</h4>
+              <p class="text-xs text-slate-600">Customize branding, colors, typography, and visible sections. Changes apply live to the public site.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="reset-prefs-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-100">
+                Reset Default
+              </button>
+              <button id="save-prefs-btn" type="button" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold shadow-sm">
+                Save Preferences
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-sm">
+            <!-- Brand & Copy -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+              <h5 class="text-xs font-bold uppercase tracking-wider text-slate-400">Brand &amp; Copy</h5>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Brand Name</label>
+                <input id="input-brand-name" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-slate-500 outline-none text-slate-800" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Hero Headline</label>
+                <input id="input-hero-headline" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-slate-500 outline-none text-slate-800" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Hero Subheadline</label>
+                <textarea id="input-hero-subheadline" rows="3" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-slate-500 outline-none text-slate-800 resize-none"></textarea>
+              </div>
+            </div>
+
+            <!-- Theme & Typography -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+              <h5 class="text-xs font-bold uppercase tracking-wider text-slate-400">Color Theme Presets</h5>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="applyThemePreset('navy')" class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:border-slate-400 text-left">
+                  <span class="flex -space-x-1 shrink-0"><span class="w-4 h-4 rounded-full bg-[#0F2537]"></span><span class="w-4 h-4 rounded-full bg-[#C5A059]"></span></span>
+                  <span class="text-xs font-semibold text-slate-700">Classic Navy</span>
+                </button>
+                <button type="button" onclick="applyThemePreset('emerald')" class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:border-slate-400 text-left">
+                  <span class="flex -space-x-1 shrink-0"><span class="w-4 h-4 rounded-full bg-[#134E4A]"></span><span class="w-4 h-4 rounded-full bg-[#10B981]"></span></span>
+                  <span class="text-xs font-semibold text-slate-700">Forest Slate</span>
+                </button>
+                <button type="button" onclick="applyThemePreset('burgundy')" class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:border-slate-400 text-left">
+                  <span class="flex -space-x-1 shrink-0"><span class="w-4 h-4 rounded-full bg-[#4A1525]"></span><span class="w-4 h-4 rounded-full bg-[#D97706]"></span></span>
+                  <span class="text-xs font-semibold text-slate-700">Burgundy</span>
+                </button>
+                <button type="button" onclick="applyThemePreset('royal')" class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:border-slate-400 text-left">
+                  <span class="flex -space-x-1 shrink-0"><span class="w-4 h-4 rounded-full bg-[#1E3A8A]"></span><span class="w-4 h-4 rounded-full bg-[#3B82F6]"></span></span>
+                  <span class="text-xs font-semibold text-slate-700">Royal Blue</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="flex items-center justify-between px-3 py-2 rounded-lg border border-slate-200 cursor-pointer">
+                  <span class="text-xs font-semibold text-slate-700">Primary</span>
+                  <input id="input-primary-color" type="color" class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent p-0" />
+                </label>
+                <label class="flex items-center justify-between px-3 py-2 rounded-lg border border-slate-200 cursor-pointer">
+                  <span class="text-xs font-semibold text-slate-700">Accent</span>
+                  <input id="input-accent-color" type="color" class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent p-0" />
+                </label>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Heading Style</label>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <button type="button" id="font-serif-btn" onclick="setFontStyle('serif')" class="py-1.5 px-2 rounded-lg border text-xs font-semibold">Serif</button>
+                    <button type="button" id="font-sans-btn" onclick="setFontStyle('sans')" class="py-1.5 px-2 rounded-lg border text-xs font-semibold">Sans</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Card Style</label>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <button type="button" id="card-elevated-btn" onclick="setCardStyle('elevated')" class="py-1.5 px-2 rounded-lg border text-xs font-semibold">Elevated</button>
+                    <button type="button" id="card-minimal-btn" onclick="setCardStyle('minimal')" class="py-1.5 px-2 rounded-lg border text-xs font-semibold">Minimal</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section Visibility -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+              <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <span class="text-xs font-semibold text-slate-700">Trust Strip</span>
+                <input id="toggle-trust" type="checkbox" class="w-4 h-4 accent-slate-900 rounded" />
+              </label>
+              <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <span class="text-xs font-semibold text-slate-700">Practice Areas</span>
+                <input id="toggle-areas" type="checkbox" class="w-4 h-4 accent-slate-900 rounded" />
+              </label>
+              <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <span class="text-xs font-semibold text-slate-700">How It Works</span>
+                <input id="toggle-how" type="checkbox" class="w-4 h-4 accent-slate-900 rounded" />
+              </label>
+              <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <span class="text-xs font-semibold text-slate-700">BCI Disclaimer</span>
+                <input id="toggle-bci" type="checkbox" class="w-4 h-4 accent-slate-900 rounded" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: MANAGE ADMINS (OWNER ONLY) -->
+        <div id="tab-panel-admins" class="console-panel hidden space-y-6">
+          <div>
+            <h4 class="font-heading text-xl font-bold text-primary">Manage Admins &amp; Owner Security</h4>
+            <p class="text-xs text-slate-600">Only the Primary Owner can add new admins, revoke access, or update the Owner PIN.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Add New Admin Form -->
+            <form id="add-admin-form" class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 text-xs">
+              <h5 class="font-heading text-base font-bold text-primary">+ Add New Admin</h5>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Full Name</label>
+                <input required id="new-admin-name" type="text" placeholder="e.g., Rohan Kulkarni" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-slate-500" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Email Address</label>
+                <input required id="new-admin-email" type="email" placeholder="rohan@nyayasetu.in" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-slate-500" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Temporary Password / PIN</label>
+                <input required id="new-admin-password" type="text" minlength="4" placeholder="Min. 4 characters" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-slate-500" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-primary text-white font-semibold shadow-sm">Add Admin Account</button>
+            </form>
+
+            <!-- Change Owner Password Form -->
+            <form id="owner-pin-form" class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 text-xs">
+              <h5 class="font-heading text-base font-bold text-primary">Update Primary Owner Password</h5>
+              <p class="text-slate-500">Change the password for <code class="font-mono">owner@nyayasetu.in</code>.</p>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">New Password / PIN</label>
+                <input required id="new-owner-pin" type="password" minlength="4" placeholder="Enter new password / PIN" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-slate-500" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Confirm New Password / PIN</label>
+                <input required id="confirm-owner-pin" type="password" minlength="4" placeholder="Confirm new password / PIN" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-slate-500" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl border border-slate-300 bg-slate-900 text-white font-semibold">Update Owner Password</button>
+            </form>
+          </div>
+
+          <!-- Admins List -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider">
+                  <tr>
+                    <th class="py-3 px-4">Name</th>
+                    <th class="py-3 px-4">Email</th>
+                    <th class="py-3 px-4">Role</th>
+                    <th class="py-3 px-4">Added</th>
+                    <th class="py-3 px-4 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-tbody" class="divide-y divide-slate-100">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. SAMPLE DATA & LOCALSTORAGE KEYS
+    // =========================================================
+    const STORAGE_KEYS = {
+      prefs: 'nyayasetu_ui_prefs',
+      advocates: 'nyayasetu_advocates_data',
+      requests: 'nyayasetu_consultation_requests',
+      admins: 'nyayasetu_admin_accounts',
+      session: 'nyayasetu_active_admin'
+    };
+
+    const DEFAULT_ADMINS = [
+      {
+        id: 'owner-1',
+        name: 'Primary Owner',
+        email: 'owner@nyayasetu.in',
+        password: 'admin123',
+        role: 'Owner',
+        addedAt: '2026-01-01'
+      }
+    ];
+
+    const PRACTICE_AREAS = [
+      { id: 'Property & Real Estate', label: 'Property & Land', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />` },
+      { id: 'Family & Divorce', label: 'Family & Divorce', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />` },
+      { id: 'Civil & Criminal', label: 'Civil & Criminal', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />` },
+      { id: 'Startup & Corporate', label: 'Startup & Corp', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />` },
+      { id: 'Consumer Disputes', label: 'Consumer Court', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />` },
+      { id: 'Cyber Law', label: 'Cyber & Fraud', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />` }
+    ];
+
+    const DEFAULT_ADVOCATES = [
+      {
+        id: 1,
+        name: 'Adv. Rajesh Deshmukh',
+        initials: 'RD',
+        enrolment: 'MAH/4218/2014',
+        city: 'Parbhani',
+        alsoCities: ['Chhatrapati Sambhajinagar'],
+        primaryCourt: 'District Court Parbhani & Bombay HC (Aurangabad Bench)',
+        experience: 12,
+        languages: ['Marathi', 'Hindi', 'English'],
+        areas: ['Property & Real Estate', 'Civil & Criminal'],
+        fee: '₹500 / 20 min intro call',
+        education: 'LL.B., Dr. Babasaheb Ambedkar Marathwada University',
+        bio: 'Practices in civil litigation, agricultural & urban land title verification, partition suits, and writ petitions before the Aurangabad Bench of the Bombay High Court.',
+        slots: ['Tomorrow, 10:30 AM', 'Tomorrow, 4:00 PM', 'Mon, 11:00 AM']
+      },
+      {
+        id: 2,
+        name: 'Adv. Meera Kulkarni',
+        initials: 'MK',
+        enrolment: 'MAH/2910/2016',
+        city: 'Pune',
+        alsoCities: [],
+        primaryCourt: 'District & Sessions Court, Pune',
+        experience: 10,
+        languages: ['English', 'Marathi', 'Hindi'],
+        areas: ['Family & Divorce', 'Property & Real Estate'],
+        fee: '₹750 / 25 min intro call',
+        education: 'B.A. LL.B., ILS Law College, Pune',
+        bio: 'Handles mutual consent divorce petitions, child custody mediation, domestic dispute advisory, and residential RERA agreement reviews in Pune.',
+        slots: ['Tomorrow, 12:00 PM', 'Mon, 3:00 PM', 'Tue, 5:30 PM']
+      },
+      {
+        id: 3,
+        name: 'Adv. Vikramaditya Patil',
+        initials: 'VP',
+        enrolment: 'MAH/1845/2010',
+        city: 'Mumbai',
+        alsoCities: [],
+        primaryCourt: 'Bombay High Court',
+        experience: 16,
+        languages: ['English', 'Hindi', 'Marathi'],
+        areas: ['Startup & Corporate', 'Civil & Criminal'],
+        fee: '₹1,200 / 30 min intro call',
+        education: 'LL.M. (Commercial Law), Government Law College, Mumbai',
+        bio: 'Advises early-stage startups and SMEs on founders’ agreements, commercial disputes, arbitration proceedings, and statutory compliance.',
+        slots: ['Mon, 10:00 AM', 'Mon, 4:30 PM', 'Tue, 11:30 AM']
+      },
+      {
+        id: 4,
+        name: 'Adv. Ananya Joshi',
+        initials: 'AJ',
+        enrolment: 'MAH/5532/2018',
+        city: 'Nagpur',
+        alsoCities: [],
+        primaryCourt: 'Bombay High Court (Nagpur Bench)',
+        experience: 8,
+        languages: ['Marathi', 'Hindi', 'English'],
+        areas: ['Consumer Disputes', 'Cyber Law'],
+        fee: '₹500 / 20 min intro call',
+        education: 'B.B.A. LL.B., RTM Nagpur University',
+        bio: 'Represents consumers in e-commerce, banking, and insurance deficiency claims, alongside advisory on online financial fraud and cybercrime complaints.',
+        slots: ['Tomorrow, 11:00 AM', 'Tomorrow, 5:00 PM', 'Tue, 2:00 PM']
+      },
+      {
+        id: 5,
+        name: 'Adv. Siddharth Nair',
+        initials: 'SN',
+        enrolment: 'KAR/1104/2015',
+        city: 'Bengaluru',
+        alsoCities: [],
+        primaryCourt: 'High Court of Karnataka',
+        experience: 11,
+        languages: ['English', 'Hindi', 'Kannada'],
+        areas: ['Startup & Corporate', 'Cyber Law'],
+        fee: '₹1,000 / 30 min intro call',
+        education: 'B.A. LL.B. (Hons.), NLSIU Bengaluru',
+        bio: 'Focuses on SaaS & technology contracts, data protection compliance, intellectual property licensing, and digital platform liability matters.',
+        slots: ['Mon, 12:30 PM', 'Tue, 4:00 PM', 'Wed, 11:00 AM']
+      },
+      {
+        id: 6,
+        name: 'Adv. Kavita Sharma',
+        initials: 'KS',
+        enrolment: 'D/3409/2013',
+        city: 'Delhi',
+        alsoCities: [],
+        primaryCourt: 'Delhi High Court & NCDRC',
+        experience: 13,
+        languages: ['English', 'Hindi'],
+        areas: ['Consumer Disputes', 'Family & Divorce'],
+        fee: '₹900 / 25 min intro call',
+        education: 'LL.B., Campus Law Centre, University of Delhi',
+        bio: 'Appears before the Delhi High Court and National Consumer Disputes Redressal Commission in consumer appeals, matrimonial settlements, and civil remedies.',
+        slots: ['Tomorrow, 2:30 PM', 'Mon, 11:30 AM', 'Wed, 3:30 PM']
+      }
+    ];
+
+    function safeLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function safeSave(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {}
+    }
+
+    let ADVOCATES = safeLoad(STORAGE_KEYS.advocates, [...DEFAULT_ADVOCATES]);
+    let REQUESTS = safeLoad(STORAGE_KEYS.requests, []);
+    let ADMINS = safeLoad(STORAGE_KEYS.admins, [...DEFAULT_ADMINS]);
+    let currentAdmin = safeLoad(STORAGE_KEYS.session, null);
+    let activeConsoleTab = 'advocates';
+
+    const DEFAULT_PREFS = {
+      brandName: 'NyayaSetu',
+      heroHeadline: 'Verified Legal Counsel, Simplified.',
+      heroSubheadline: 'Connect directly with Bar Council-verified advocates across India. Transparent fees, strict confidentiality, and zero guesswork.',
+      primaryColor: '#0F2537',
+      accentColor: '#C5A059',
+      fontStyle: 'serif',
+      cardStyle: 'elevated',
+      showTrust: true,
+      showAreas: true,
+      showHow: true,
+      showBci: true
+    };
+
+    const THEME_PRESETS = {
+      navy: { primaryColor: '#0F2537', accentColor: '#C5A059' },
+      emerald: { primaryColor: '#134E4A', accentColor: '#10B981' },
+      burgundy: { primaryColor: '#4A1525', accentColor: '#D97706' },
+      royal: { primaryColor: '#1E3A8A', accentColor: '#3B82F6' }
+    };
+
+    let prefs = { ...DEFAULT_PREFS, ...safeLoad(STORAGE_KEYS.prefs, {}) };
+    let activeAreaFilter = 'All';
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toast-message');
+      if (!toast || !msg) return;
+      msg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('inline-flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('inline-flex');
+      }, 2800);
+    }
+
+    function applyPreferences() {
+      const root = document.documentElement;
+      root.style.setProperty('--color-primary', prefs.primaryColor);
+      root.style.setProperty('--color-primary-hover', prefs.primaryColor);
+      root.style.setProperty('--color-accent', prefs.accentColor);
+      root.style.setProperty(
+        '--font-heading',
+        prefs.fontStyle === 'sans'
+          ? "'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+          : "'Playfair Display', Georgia, serif"
+      );
+
+      document.querySelectorAll('.brand-name-target').forEach(el => {
+        el.textContent = prefs.brandName || DEFAULT_PREFS.brandName;
+      });
+      const headlineEl = document.getElementById('hero-headline-target');
+      if (headlineEl) headlineEl.textContent = prefs.heroHeadline || DEFAULT_PREFS.heroHeadline;
+      const subEl = document.getElementById('hero-subheadline-target');
+      if (subEl) subEl.textContent = prefs.heroSubheadline || DEFAULT_PREFS.heroSubheadline;
+
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+      const setChecked = (id, val) => { const el = document.getElementById(id); if (el) el.checked = !!val; };
+
+      setVal('input-brand-name', prefs.brandName);
+      setVal('input-hero-headline', prefs.heroHeadline);
+      setVal('input-hero-subheadline', prefs.heroSubheadline);
+      setVal('input-primary-color', prefs.primaryColor);
+      setVal('input-accent-color', prefs.accentColor);
+      setChecked('toggle-trust', prefs.showTrust);
+      setChecked('toggle-areas', prefs.showAreas);
+      setChecked('toggle-how', prefs.showHow);
+      setChecked('toggle-bci', prefs.showBci);
+
+      const toggleSection = (id, show) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', !show);
+      };
+      toggleSection('section-trust-strip', prefs.showTrust);
+      toggleSection('practice-areas', prefs.showAreas);
+      toggleSection('how-it-works', prefs.showHow);
+      toggleSection('compliance', prefs.showBci);
+
+      const styleBtn = (id, active) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = `py-1.5 px-2 rounded-lg border text-xs font-semibold transition-colors ${
+          active ? 'bg-primary text-white border-primary' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'
+        }`;
+      };
+      styleBtn('font-serif-btn', prefs.fontStyle === 'serif');
+      styleBtn('font-sans-btn', prefs.fontStyle === 'sans');
+      styleBtn('card-elevated-btn', prefs.cardStyle === 'elevated');
+      styleBtn('card-minimal-btn', prefs.cardStyle === 'minimal');
+
+      renderAdvocates();
+    }
+
+    function applyThemePreset(key) {
+      if (!THEME_PRESETS[key]) return;
+      prefs.primaryColor = THEME_PRESETS[key].primaryColor;
+      prefs.accentColor = THEME_PRESETS[key].accentColor;
+      applyPreferences();
+    }
+
+    function setFontStyle(style) {
+      prefs.fontStyle = style;
+      applyPreferences();
+    }
+
+    function setCardStyle(style) {
+      prefs.cardStyle = style;
+      applyPreferences();
+    }
+
+    // =========================================================
+    // 2. RENDER PRACTICE AREAS
+    // =========================================================
+    function renderPracticeAreas() {
+      const grid = document.getElementById('practice-area-grid');
+      if (!grid) return;
+      grid.innerHTML = PRACTICE_AREAS.map(area => {
+        const isActive = activeAreaFilter === area.id;
+        return `
+          <button
+            type="button"
+            onclick="selectPracticeArea('${area.id}')"
+            class="p-4 rounded-2xl border text-left transition-all flex flex-col gap-2.5 ${
+              isActive
+                ? 'bg-primary text-white border-primary shadow-md'
+                : 'bg-white text-slate-800 border-slate-200 hover:border-slate-400 hover:shadow-sm'
+            }"
+          >
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center ${
+              isActive ? 'bg-white/15 text-accent' : 'bg-slate-100 text-primary'
+            }">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                ${area.icon}
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold leading-tight">${area.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectPracticeArea(areaId) {
+      activeAreaFilter = activeAreaFilter === areaId ? 'All' : areaId;
+      document.getElementById('area-filter').value = activeAreaFilter;
+      renderPracticeAreas();
+      renderAdvocates();
+      document.getElementById('advocates').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // =========================================================
+    // 3. RENDER ADVOCATES DIRECTORY
+    // =========================================================
+    function renderAdvocates() {
+      const grid = document.getElementById('advocates-grid');
+      const empty = document.getElementById('empty-state');
+      const countEl = document.getElementById('results-count');
+      if (!grid) return;
+
+      const keyword = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+      const city = document.getElementById('city-filter')?.value || 'All';
+      const area = document.getElementById('area-filter')?.value || activeAreaFilter || 'All';
+
+      const filtered = ADVOCATES.filter(adv => {
+        const matchCity = city === 'All' || adv.city === city || (adv.alsoCities && adv.alsoCities.includes(city));
+        const matchArea = area === 'All' || (adv.areas && adv.areas.some(a => a.toLowerCase().includes(area.toLowerCase())));
+        const matchKeyword =
+          !keyword ||
+          adv.name.toLowerCase().includes(keyword) ||
+          adv.city.toLowerCase().includes(keyword) ||
+          adv.primaryCourt.toLowerCase().includes(keyword) ||
+          adv.bio.toLowerCase().includes(keyword) ||
+          adv.enrolment.toLowerCase().includes(keyword) ||
+          (adv.areas && adv.areas.some(a => a.toLowerCase().includes(keyword)));
+        return matchCity && matchArea && matchKeyword;
+      });
+
+      if (countEl) countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty?.classList.remove('hidden');
+        return;
+      }
+      empty?.classList.add('hidden');
+
+      const cardClass = prefs.cardStyle === 'minimal' ? 'card-minimal' : 'card-elevated';
+
+      grid.innerHTML = filtered.map(adv => `
+        <article class="${cardClass} rounded-2xl p-6 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-xl bg-primary text-accent font-heading font-bold text-lg flex items-center justify-center shrink-0">
+                  ${adv.initials}
+                </div>
+                <div>
+                  <h3 class="font-heading text-lg font-bold text-primary leading-tight">${adv.name}</h3>
+                  <p class="text-xs font-semibold text-emerald-700 mt-0.5">${adv.enrolment} • Verified</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-semibold shrink-0">${adv.experience} yrs</span>
+            </div>
+
+            <div class="space-y-1.5 text-xs text-slate-600">
+              <p><strong class="text-slate-800">City:</strong> ${adv.city}</p>
+              <p><strong class="text-slate-800">Court:</strong> ${adv.primaryCourt}</p>
+              <p><strong class="text-slate-800">Languages:</strong> ${adv.languages.join(', ')}</p>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${adv.areas.map(a => `<span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-medium text-slate-700">${a}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-500">Indicative Fee</span>
+              <span class="font-semibold text-primary">${adv.fee}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onclick="openProfileModal(${adv.id})"
+                class="py-2.5 px-3 rounded-xl border border-slate-300 text-slate-800 text-xs font-semibold hover:bg-slate-50 transition-colors"
+              >
+                View Profile
+              </button>
+              <button
+                type="button"
+                onclick="openBookingModal(${adv.id})"
+                class="py-2.5 px-3 rounded-xl bg-primary text-white text-xs font-semibold transition-colors shadow-sm"
+              >
+                Request Call
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function resetSearchFilters() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('city-filter').value = 'All';
+      document.getElementById('area-filter').value = 'All';
+      activeAreaFilter = 'All';
+      renderPracticeAreas();
+      renderAdvocates();
+    }
+
+    // =========================================================
+    // 4. PROFILE & BOOKING MODALS
+    // =========================================================
+    function openProfileModal(id) {
+      const adv = ADVOCATES.find(a => a.id === id);
+      if (!adv) return;
+      const modal = document.getElementById('profile-modal');
+      const content = document.getElementById('profile-modal-content');
+
+      content.innerHTML = `
+        <div class="flex items-start justify-between gap-4 pb-5 border-b border-slate-200">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-primary text-accent font-heading font-bold text-xl flex items-center justify-center shrink-0">
+              ${adv.initials}
+            </div>
+            <div>
+              <h3 class="font-heading text-2xl font-bold text-primary">${adv.name}</h3>
+              <p class="text-xs font-semibold text-emerald-700 mt-1">Bar Council Enrolment: ${adv.enrolment} (Verified)</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeModals()" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="py-5 space-y-5 text-sm">
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Factual Profile</h4>
+            <p class="text-slate-700 leading-relaxed">${adv.bio}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200/80 text-xs">
+            <div><span class="text-slate-500 block">Primary Court</span><strong class="text-slate-800">${adv.primaryCourt}</strong></div>
+            <div><span class="text-slate-500 block">Education</span><strong class="text-slate-800">${adv.education}</strong></div>
+            <div><span class="text-slate-500 block">Languages Spoken</span><strong class="text-slate-800">${adv.languages.join(', ')}</strong></div>
+            <div><span class="text-slate-500 block">Introductory Fee</span><strong class="text-primary">${adv.fee}</strong></div>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Indicative Available Slots</h4>
+            <div class="flex flex-wrap gap-2">
+              ${adv.slots.map(s => `<span class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700">${s}</span>`).join('')}
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 bg-amber-50/70 border border-amber-200/70 rounded-xl p-3">
+            <strong>Confidentiality Notice:</strong> All consultation inquiries remain strictly private and do not establish an attorney-client relationship until formally accepted by the advocate.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeModals()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Close</button>
+          <button type="button" onclick="openBookingModal(${adv.id})" class="px-5 py-2.5 rounded-xl bg-primary text-white text-xs font-semibold shadow-sm">Request Consultation</button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openBookingModal(id) {
+      const adv = ADVOCATES.find(a => a.id === id);
+      if (!adv) return;
+      document.getElementById('profile-modal').classList.add('hidden');
+      document.getElementById('profile-modal').classList.remove('flex');
+
+      const modal = document.getElementById('booking-modal');
+      const content = document.getElementById('booking-modal-content');
+
+      content.innerHTML = `
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
+          <div>
+            <h3 class="font-heading text-xl font-bold text-primary">Request Consultation</h3>
+            <p class="text-xs text-slate-500 mt-0.5">With ${adv.name} • ${adv.fee}</p>
+          </div>
+          <button type="button" onclick="closeModals()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <form id="booking-form" class="py-4 space-y-3.5 text-sm">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Your Full Name</label>
+            <input required type="text" id="book-name" placeholder="e.g., Aarav Deshpande" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-slate-500 outline-none text-slate-800" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp</label>
+              <input required type="tel" id="book-phone" placeholder="+91 98XXXXXX10" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-slate-500 outline-none text-slate-800" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Consultation Mode</label>
+              <select id="book-mode" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white outline-none text-slate-800">
+                <option>Video Call</option>
+                <option>Phone Call</option>
+                <option>In-Person Office Visit</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Preferred Slot</label>
+            <select id="book-slot" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white outline-none text-slate-800">
+              ${(adv.slots || ['Tomorrow, 11:00 AM', 'Tomorrow, 4:00 PM']).map(s => `<option>${s}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Brief Issue Summary (Confidential)</label>
+            <textarea id="book-summary" rows="3" placeholder="Briefly describe your legal question (do not share sensitive passwords or bank PINs)..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-slate-500 outline-none text-slate-800 resize-none"></textarea>
+          </div>
+          <div class="pt-2 flex items-center justify-end gap-2">
+            <button type="button" onclick="closeModals()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-primary text-white text-xs font-semibold shadow-sm">Submit Request</button>
+          </div>
+        </form>
+      `;
+
+      document.getElementById('booking-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const refId = 'NS-' + Math.floor(100000 + Math.random() * 900000);
+        const clientName = document.getElementById('book-name').value.trim();
+        const phone = document.getElementById('book-phone').value.trim();
+        const slot = document.getElementById('book-slot').value;
+        const mode = document.getElementById('book-mode').value;
+        const summary = document.getElementById('book-summary').value.trim();
+
+        // Save consultation request to localStorage for Admin Console
+        REQUESTS.unshift({
+          refId,
+          clientName,
+          phone,
+          advocateName: adv.name,
+          mode,
+          slot,
+          summary: summary || 'No additional summary provided.',
+          status: 'Pending',
+          createdAt: new Date().toLocaleString('en-IN')
+        });
+        safeSave(STORAGE_KEYS.requests, REQUESTS);
+        updateRequestsBadge();
+
+        content.innerHTML = `
+          <div class="text-center py-6 space-y-4">
+            <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 class="font-heading text-2xl font-bold text-primary">Request Submitted</h3>
+            <p class="text-sm text-slate-600 max-w-sm mx-auto">
+              Thank you, <strong>${clientName}</strong>. Your ${mode.toLowerCase()} request with <strong>${adv.name}</strong> for <strong>${slot}</strong> has been logged.
+            </p>
+            <div class="inline-block px-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-mono font-bold text-primary">
+              Reference ID: ${refId}
+            </div>
+            <div class="pt-4">
+              <button type="button" onclick="closeModals()" class="px-6 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold">Done</button>
+            </div>
+          </div>
+        `;
+      });
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModals() {
+      ['profile-modal', 'booking-modal'].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      });
+    }
+
+    // =========================================================
+    // 4B. ADMIN RBAC AUTHENTICATION & CONSOLE LOGIC
+    // =========================================================
+    function updateAdminHeaderUI() {
+      const badge = document.getElementById('admin-status-badge');
+      const label = document.getElementById('admin-status-label');
+      const navBtn = document.getElementById('open-admin-nav');
+      const navText = document.getElementById('admin-nav-btn-text');
+      if (currentAdmin) {
+        badge.classList.remove('hidden');
+        badge.classList.add('inline-flex');
+        navBtn.classList.remove('hidden');
+        navBtn.classList.add('inline-flex');
+        label.textContent = `${currentAdmin.name} (${currentAdmin.role})`;
+        navText.textContent = 'Admin Console';
+      } else {
+        badge.classList.add('hidden');
+        badge.classList.remove('inline-flex');
+        navBtn.classList.add('hidden');
+        navBtn.classList.remove('inline-flex');
+      }
+      updateRequestsBadge();
+    }
+
+    function updateRequestsBadge() {
+      const badge = document.getElementById('requests-badge');
+      if (!badge) return;
+      const pending = REQUESTS.filter(r => r.status === 'Pending').length;
+      badge.textContent = pending;
+    }
+
+    function openAdminPortal() {
+      if (currentAdmin) {
+        openAdminConsole();
+      } else {
+        document.getElementById('login-error').classList.add('hidden');
+        const m = document.getElementById('admin-login-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+    }
+
+    function closeAdminLogin() {
+      const m = document.getElementById('admin-login-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      if (window.location.hash === '#admin') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+
+    function openAdminConsole() {
+      if (!currentAdmin) return openAdminPortal();
+      const isOwner = currentAdmin.role === 'Owner';
+      document.getElementById('console-user-info').textContent = `Signed in as ${currentAdmin.name} (${currentAdmin.role})`;
+      document.getElementById('tab-btn-admins').classList.toggle('hidden', !isOwner);
+      document.getElementById('reset-sample-data-btn').classList.toggle('hidden', !isOwner);
+
+      if (!isOwner && activeConsoleTab === 'admins') {
+        activeConsoleTab = 'advocates';
+      }
+
+      const m = document.getElementById('admin-console-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      switchConsoleTab(activeConsoleTab);
+      renderAdminAdvocatesTable();
+      renderAdminRequests();
+      if (isOwner) renderAdminUsersTable();
+    }
+
+    function closeAdminConsole() {
+      const m = document.getElementById('admin-console-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      if (window.location.hash === '#admin') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+
+    function handleAdminHashRoute() {
+      if (window.location.hash === '#admin') {
+        openAdminPortal();
+      }
+    }
+
+    function logoutAdmin() {
+      currentAdmin = null;
+      try { localStorage.removeItem(STORAGE_KEYS.session); } catch {}
+      closeAdminConsole();
+      updateAdminHeaderUI();
+      showToast('Logged out of Admin Portal');
+    }
+
+    function switchConsoleTab(tab) {
+      if (tab === 'admins' && (!currentAdmin || currentAdmin.role !== 'Owner')) {
+        return showToast('Only the Primary Owner can manage admins.');
+      }
+      activeConsoleTab = tab;
+      document.querySelectorAll('.console-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-panel-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.console-tab').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `console-tab px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
+          active ? 'border-primary text-primary bg-white' : 'border-transparent text-slate-500 hover:text-slate-800'
+        }`;
+      });
+    }
+
+    // --- Advocates Manager ---
+    function getInitials(name) {
+      const parts = name.replace(/Adv\.\s*/i, '').trim().split(/\s+/);
+      return parts.slice(0, 2).map(p => (p[0] || '').toUpperCase()).join('') || 'AD';
+    }
+
+    function openAdvocateForm(advId = null) {
+      const form = document.getElementById('advocate-editor-form');
+      const title = document.getElementById('advocate-form-title');
+      form.classList.remove('hidden');
+      if (advId) {
+        const adv = ADVOCATES.find(a => a.id === advId);
+        if (!adv) return;
+        title.textContent = `Edit ${adv.name}`;
+        document.getElementById('adv-form-id').value = adv.id;
+        document.getElementById('adv-form-name').value = adv.name;
+        document.getElementById('adv-form-enrolment').value = adv.enrolment;
+        document.getElementById('adv-form-city').value = adv.city;
+        document.getElementById('adv-form-court').value = adv.primaryCourt;
+        document.getElementById('adv-form-exp').value = adv.experience;
+        document.getElementById('adv-form-languages').value = adv.languages.join(', ');
+        document.getElementById('adv-form-areas').value = adv.areas.join(', ');
+        document.getElementById('adv-form-fee').value = adv.fee;
+        document.getElementById('adv-form-education').value = adv.education || '';
+        document.getElementById('adv-form-bio').value = adv.bio;
+      } else {
+        title.textContent = 'Add New Advocate';
+        form.reset();
+        document.getElementById('adv-form-id').value = '';
+      }
+      form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeAdvocateForm() {
+      document.getElementById('advocate-editor-form').classList.add('hidden');
+    }
+
+    function deleteAdvocate(id) {
+      ADVOCATES = ADVOCATES.filter(a => a.id !== id);
+      safeSave(STORAGE_KEYS.advocates, ADVOCATES);
+      renderAdminAdvocatesTable();
+      renderAdvocates();
+      showToast('Advocate removed from directory');
+    }
+
+    function resetSampleAdvocates() {
+      if (!currentAdmin || currentAdmin.role !== 'Owner') return;
+      ADVOCATES = [...DEFAULT_ADVOCATES];
+      safeSave(STORAGE_KEYS.advocates, ADVOCATES);
+      renderAdminAdvocatesTable();
+      renderAdvocates();
+      showToast('Restored default sample advocates');
+    }
+
+    function renderAdminAdvocatesTable() {
+      const tbody = document.getElementById('admin-advocates-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = ADVOCATES.map(adv => `
+        <tr class="hover:bg-slate-50/80">
+          <td class="py-3 px-4 font-semibold text-primary">${adv.name}</td>
+          <td class="py-3 px-4 font-mono text-[11px] text-emerald-700">${adv.enrolment}</td>
+          <td class="py-3 px-4 text-slate-600"><strong>${adv.city}</strong> — ${adv.primaryCourt}</td>
+          <td class="py-3 px-4 text-slate-700 whitespace-nowrap">${adv.fee}</td>
+          <td class="py-3 px-4 text-right whitespace-nowrap space-x-1.5">
+            <button type="button" onclick="openAdvocateForm(${adv.id})" class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-700 font-semibold hover:bg-slate-100">Edit</button>
+            <button type="button" onclick="deleteAdvocate(${adv.id})" class="px-2.5 py-1 rounded-lg border border-red-200 bg-red-50 text-red-700 font-semibold hover:bg-red-100">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // --- Consultation Requests ---
+    function updateRequestStatus(index, newStatus) {
+      if (!REQUESTS[index]) return;
+      REQUESTS[index].status = newStatus;
+      safeSave(STORAGE_KEYS.requests, REQUESTS);
+      updateRequestsBadge();
+      showToast(`Status updated to ${newStatus}`);
+    }
+
+    function deleteRequest(index) {
+      REQUESTS.splice(index, 1);
+      safeSave(STORAGE_KEYS.requests, REQUESTS);
+      renderAdminRequests();
+      updateRequestsBadge();
+      showToast('Request deleted');
+    }
+
+    function renderAdminRequests() {
+      const container = document.getElementById('admin-requests-container');
+      if (!container) return;
+      if (REQUESTS.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-xs text-slate-500">
+            No consultation requests yet. Submit one from any advocate’s profile on the public page to see it appear here.
+          </div>
+        `;
+        return;
+      }
+      container.innerHTML = REQUESTS.map((req, idx) => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-start justify-between gap-4 text-xs">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono font-bold text-primary bg-slate-100 px-2 py-0.5 rounded">${req.refId}</span>
+              <strong class="text-slate-900 text-sm">${req.clientName}</strong>
+              <span class="text-slate-400">•</span>
+              <span class="text-slate-600">${req.phone}</span>
+            </div>
+            <p class="text-slate-600">For <strong>${req.advocateName}</strong> • ${req.mode} • ${req.slot}</p>
+            <p class="text-slate-700 bg-slate-50 p-2.5 rounded-lg border border-slate-100 mt-1">${req.summary}</p>
+            <p class="text-[11px] text-slate-400">Submitted: ${req.createdAt}</p>
+          </div>
+          <div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0">
+            <select onchange="updateRequestStatus(${idx}, this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-slate-700 outline-none">
+              ${['Pending', 'Confirmed', 'Completed', 'Cancelled'].map(s => `<option ${req.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+            <button type="button" onclick="deleteRequest(${idx})" class="text-red-600 hover:underline font-semibold">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- Manage Admins (Owner Only) ---
+    function removeAdmin(id) {
+      if (!currentAdmin || currentAdmin.role !== 'Owner') return;
+      const target = ADMINS.find(a => a.id === id);
+      if (!target || target.role === 'Owner') return showToast('Primary Owner cannot be removed.');
+      ADMINS = ADMINS.filter(a => a.id !== id);
+      safeSave(STORAGE_KEYS.admins, ADMINS);
+      renderAdminUsersTable();
+      showToast(`Removed admin ${target.name}`);
+    }
+
+    function renderAdminUsersTable() {
+      const tbody = document.getElementById('admin-users-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = ADMINS.map(a => `
+        <tr class="hover:bg-slate-50/80">
+          <td class="py-3 px-4 font-semibold text-primary">${a.name}</td>
+          <td class="py-3 px-4 text-slate-600">${a.email}</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${a.role === 'Owner' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'}">${a.role}</span>
+          </td>
+          <td class="py-3 px-4 text-slate-500">${a.addedAt}</td>
+          <td class="py-3 px-4 text-right">
+            ${a.role === 'Owner'
+              ? '<span class="text-slate-400 italic">Protected</span>'
+              : `<button type="button" onclick="removeAdmin('${a.id}')" class="px-2.5 py-1 rounded-lg border border-red-200 bg-red-50 text-red-700 font-semibold hover:bg-red-100">Revoke</button>`}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================
+    // 5. EVENT LISTENERS & INITIALIZATION
+    // =========================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPracticeAreas();
+      applyPreferences();
+      updateAdminHeaderUI();
+      handleAdminHashRoute();
+      window.addEventListener('hashchange', handleAdminHashRoute);
+
+      // Search & Filters
+      document.getElementById('search-btn').addEventListener('click', () => {
+        renderAdvocates();
+        document.getElementById('advocates').scrollIntoView({ behavior: 'smooth' });
+      });
+      document.getElementById('search-input').addEventListener('input', renderAdvocates);
+      document.getElementById('city-filter').addEventListener('change', renderAdvocates);
+      document.getElementById('area-filter').addEventListener('change', e => {
+        activeAreaFilter = e.target.value;
+        renderPracticeAreas();
+        renderAdvocates();
+      });
+      document.getElementById('clear-filters-btn').addEventListener('click', resetSearchFilters);
+
+      // Admin Portal Nav Button
+      document.getElementById('open-admin-nav').addEventListener('click', openAdminPortal);
+
+      // Admin Login Form
+      document.getElementById('admin-login-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim().toLowerCase();
+        const password = document.getElementById('login-password').value;
+        const found = ADMINS.find(a => a.email.toLowerCase() === email && a.password === password);
+        const err = document.getElementById('login-error');
+        if (!found) {
+          err.textContent = 'Invalid email or password/PIN. Please try again.';
+          err.classList.remove('hidden');
+          return;
+        }
+        currentAdmin = { id: found.id, name: found.name, email: found.email, role: found.role };
+        safeSave(STORAGE_KEYS.session, currentAdmin);
+        document.getElementById('admin-login-form').reset();
+        closeAdminLogin();
+        updateAdminHeaderUI();
+        openAdminConsole();
+        showToast(`Welcome back, ${found.name}`);
+      });
+
+      // Advocate Add/Edit Form
+      document.getElementById('advocate-editor-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const idVal = document.getElementById('adv-form-id').value;
+        const name = document.getElementById('adv-form-name').value.trim();
+        const newObj = {
+          id: idVal ? Number(idVal) : Date.now(),
+          name,
+          initials: getInitials(name),
+          enrolment: document.getElementById('adv-form-enrolment').value.trim(),
+          city: document.getElementById('adv-form-city').value.trim(),
+          alsoCities: [],
+          primaryCourt: document.getElementById('adv-form-court').value.trim(),
+          experience: Number(document.getElementById('adv-form-exp').value) || 1,
+          languages: document.getElementById('adv-form-languages').value.split(',').map(s => s.trim()).filter(Boolean),
+          areas: document.getElementById('adv-form-areas').value.split(',').map(s => s.trim()).filter(Boolean),
+          fee: document.getElementById('adv-form-fee').value.trim(),
+          education: document.getElementById('adv-form-education').value.trim() || 'LL.B.',
+          bio: document.getElementById('adv-form-bio').value.trim(),
+          slots: ['Tomorrow, 11:00 AM', 'Tomorrow, 4:00 PM', 'Mon, 12:00 PM']
+        };
+        if (idVal) {
+          ADVOCATES = ADVOCATES.map(a => (a.id === newObj.id ? newObj : a));
+          showToast('Advocate profile updated');
+        } else {
+          ADVOCATES.unshift(newObj);
+          showToast('New advocate added to directory');
+        }
+        safeSave(STORAGE_KEYS.advocates, ADVOCATES);
+        closeAdvocateForm();
+        renderAdminAdvocatesTable();
+        renderAdvocates();
+      });
+
+      // Add New Admin Form (Owner Only)
+      document.getElementById('add-admin-form').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!currentAdmin || currentAdmin.role !== 'Owner') return;
+        const name = document.getElementById('new-admin-name').value.trim();
+        const email = document.getElementById('new-admin-email').value.trim().toLowerCase();
+        const password = document.getElementById('new-admin-password').value;
+        if (ADMINS.some(a => a.email.toLowerCase() === email)) {
+          return showToast('An admin with this email already exists.');
+        }
+        ADMINS.push({
+          id: 'adm-' + Date.now(),
+          name,
+          email,
+          password,
+          role: 'Admin',
+          addedAt: new Date().toISOString().slice(0, 10)
+        });
+        safeSave(STORAGE_KEYS.admins, ADMINS);
+        e.target.reset();
+        renderAdminUsersTable();
+        showToast(`Added admin: ${name}`);
+      });
+
+      // Update Owner Password Form
+      document.getElementById('owner-pin-form').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!currentAdmin || currentAdmin.role !== 'Owner') return;
+        const p1 = document.getElementById('new-owner-pin').value;
+        const p2 = document.getElementById('confirm-owner-pin').value;
+        if (p1 !== p2) return showToast('Passwords do not match.');
+        ADMINS = ADMINS.map(a => (a.role === 'Owner' ? { ...a, password: p1 } : a));
+        safeSave(STORAGE_KEYS.admins, ADMINS);
+        e.target.reset();
+        showToast('Primary Owner password updated!');
+      });
+
+      // Live Customize Inputs (inside Admin Console Tab 3)
+      document.getElementById('input-brand-name').addEventListener('input', e => {
+        prefs.brandName = e.target.value;
+        applyPreferences();
+      });
+      document.getElementById('input-hero-headline').addEventListener('input', e => {
+        prefs.heroHeadline = e.target.value;
+        applyPreferences();
+      });
+      document.getElementById('input-hero-subheadline').addEventListener('input', e => {
+        prefs.heroSubheadline = e.target.value;
+        applyPreferences();
+      });
+      document.getElementById('input-primary-color').addEventListener('input', e => {
+        prefs.primaryColor = e.target.value;
+        applyPreferences();
+      });
+      document.getElementById('input-accent-color').addEventListener('input', e => {
+        prefs.accentColor = e.target.value;
+        applyPreferences();
+      });
+
+      // Visibility Toggles
+      document.getElementById('toggle-trust').addEventListener('change', e => {
+        prefs.showTrust = e.target.checked;
+        applyPreferences();
+      });
+      document.getElementById('toggle-areas').addEventListener('change', e => {
+        prefs.showAreas = e.target.checked;
+        applyPreferences();
+      });
+      document.getElementById('toggle-how').addEventListener('change', e => {
+        prefs.showHow = e.target.checked;
+        applyPreferences();
+      });
+      document.getElementById('toggle-bci').addEventListener('change', e => {
+        prefs.showBci = e.target.checked;
+        applyPreferences();
+      });
+
+      // Save & Reset Preferences
+      document.getElementById('save-prefs-btn').addEventListener('click', () => {
+        safeSave(STORAGE_KEYS.prefs, prefs);
+        showToast('Interface preferences saved!');
+      });
+
+      document.getElementById('reset-prefs-btn').addEventListener('click', () => {
+        prefs = { ...DEFAULT_PREFS };
+        try { localStorage.removeItem(STORAGE_KEYS.prefs); } catch {}
+        applyPreferences();
+        showToast('Reset to default theme');
+      });
+
+      // Close modals on backdrop click
+      ['profile-modal', 'booking-modal'].forEach(id => {
+        document.getElementById(id).addEventListener('click', e => {
+          if (e.target.id === id) closeModals();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
